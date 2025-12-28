@@ -1,0 +1,104 @@
+<?php
+session_start();
+if (!isset($_SESSION["login"]) || $_SESSION["login"] !== true) {
+    header("Location: ../../login.php");
+    exit;
+}
+include "../../script/config.php";
+
+if (isset($_POST['submit'])) {
+    $nm_dosen = $_POST['nm_dosen'];
+    $nidn_dosen = $_POST['nidn_dosen'];
+    $jns_kelamin_dosen = $_POST['jns_kelamin_dosen'];
+    $kd_jabatan_dosen = $_POST['kd_jabatan_dosen'];
+    $status_dosen = $_POST['status_dosen'];
+
+    $sql = "INSERT INTO m_dosen (nm_dosen, nidn_dosen, jns_kelamin_dosen, kd_jabatan_dosen, status_dosen) VALUES (?, ?, ?, ?, ?)";
+    $stmt = mysqli_prepare($db, $sql);
+    mysqli_stmt_bind_param($stmt, "sssss", $nm_dosen, $nidn_dosen, $jns_kelamin_dosen, $kd_jabatan_dosen, $status_dosen);
+    
+    if (mysqli_stmt_execute($stmt)) {
+        header("Location: dosen.php");
+        exit;
+    }
+    mysqli_stmt_close($stmt);
+}
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Input Dosen</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<div class="d-flex" id="wrapper">
+    <?php include "../sidebar/sidebar.php"; ?>
+    <div id="page-content-wrapper">
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4 px-3">
+            <div class="container-fluid">
+                <button class="btn btn-primary" id="sidebarToggle"><i class="bi bi-list"></i></button>
+            </div>
+        </nav>
+        <div class="container-fluid px-4 pb-5">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">Input Data Dosen</h3>
+        </div>
+        <div class="card-body p-4">
+            <form method="post">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">NIDN</label>
+                        <input type="text" name="nidn_dosen" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Nama Dosen</label>
+                        <input type="text" name="nm_dosen" class="form-control" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Jenis Kelamin</label>
+                        <select name="jns_kelamin_dosen" class="form-select">
+                            <option value="L">Laki-laki</option>
+                            <option value="P">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Jabatan</label>
+                        <input type="text" name="kd_jabatan_dosen" class="form-control">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Status</label>
+                        <select name="status_dosen" class="form-select">
+                            <option value="Tetap">Tetap</option>
+                            <option value="Kontrak">Kontrak</option>
+                            <option value="LB">LB</option>
+                        </select>
+                    </div>
+                    <div class="col-12 mt-4">
+                        <button type="submit" name="submit" class="btn btn-primary">Simpan</button>
+                        <a href="dosen.php" class="btn btn-secondary">Kembali</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.body.classList.toggle("sb-sidenav-toggled");
+        });
+    }
+});
+</script>
+</body>
+</html>
