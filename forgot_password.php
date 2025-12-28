@@ -54,8 +54,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $mail->isSMTP();
             $mail->Host       = 'smtp.gmail.com';
             $mail->SMTPAuth   = true;
-            $mail->Username   = 'alimron0458@gmail.com';   // AUTH USERNAME
-            $mail->Password   = 'tgyquhbbqcbuogyn';        // AUTH PASSWORD (APP PASSWORD)
+            $mail->Username   = 'mail';   // AUTH USERNAME
+            $mail->Password   = 'auth password';        // AUTH PASSWORD (APP PASSWORD)
             $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
             $mail->Port       = 587;
 
